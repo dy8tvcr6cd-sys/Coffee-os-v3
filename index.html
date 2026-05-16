@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CoffeeOS — Specialty Coffee Experience Platform</title>
+  <meta name="theme-color" content="#14100c" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain"></div>
+  <div class="spotlight"></div>
+
+  <aside id="drawer" class="drawer">
+    <div class="drawerHeader">
+      <div>
+        <p class="label">CoffeeOS</p>
+        <h2>Experience Platform</h2>
+      </div>
+      <button class="round" onclick="toggleDrawer()">×</button>
+    </div>
+    <button onclick="route('home')">Home</button>
+    <button onclick="route('scan')">QR Experience</button>
+    <button onclick="route('bean')">Bean Detail</button>
+    <button onclick="route('brew')">Brew Studio</button>
+    <button onclick="route('sensory')">Sensory Lab</button>
+    <button onclick="route('roastery')">Roastery</button>
+    <button onclick="route('culture')">Cupping Feed</button>
+    <button onclick="route('archive')">Farm Archive</button>
+    <button onclick="route('taste')">Taste Match</button>
+    <button onclick="route('partner')">For Roasters</button>
+  </aside>
+
+  <header class="topbar">
+    <button class="round" onclick="toggleDrawer()">☰</button>
+    <div class="logo" onclick="route('home')">
+      <span></span>
+      <strong>CoffeeOS</strong>
+    </div>
+    <button class="scanButton" onclick="route('scan')">QR</button>
+  </header>
+
+  <main>
+    <section id="home" class="screen active">
+      <div class="hero">
+        <div class="heroText">
+          <p class="pill">Specialty Coffee Experience Layer</p>
+          <h1>원두를 산 뒤에도 브랜드 경험은 끝나지 않는다.</h1>
+          <p class="lead">QR 하나로 원두 설명, 레시피, 센서리 기록, 커핑 소식, 농장 아카이브, 로스터리 브랜드 페이지를 연결합니다.</p>
+          <div class="actions">
+            <button onclick="route('scan')">QR 경험 시작</button>
+            <button class="secondary" onclick="route('partner')">로스터리 입점 구조</button>
+          </div>
+        </div>
+        <div class="heroDevice">
+          <div class="deviceTop">
+            <span>Vivid Gesha</span>
+            <b>HOT → WARM → COLD</b>
+          </div>
+          <div class="orb"></div>
+          <div class="deviceBottom">
+            <span>Same Farm</span>
+            <b>3 Roasteries Compared</b>
+          </div>
+        </div>
+      </div>
+
+      <div class="sectionTitle">
+        <div>
+          <p class="label">Core Experience</p>
+          <h2>앱이 제공해야 하는 6가지 이유</h2>
+        </div>
+      </div>
+
+      <div class="cardGrid six">
+        <article onclick="route('bean')" class="coreCard">
+          <p class="label">01</p><h3>원두 소개 QR</h3><p>컵노트, 농장, 로스팅 의도, 구매 링크를 한 페이지에 정리.</p>
+        </article>
+        <article onclick="route('brew')" class="coreCard">
+          <p class="label">02</p><h3>브루잉 스튜디오</h3><p>단계형 타이머와 맛 교정 가이드로 실제 사용성을 만듦.</p>
+        </article>
+        <article onclick="route('sensory')" class="coreCard">
+          <p class="label">03</p><h3>센서리 기록</h3><p>초보자/전문가를 분리해 기록 장벽을 낮춤.</p>
+        </article>
+        <article onclick="route('culture')" class="coreCard">
+          <p class="label">04</p><h3>커핑 문화 피드</h3><p>커피를 사는 사람보다 경험하는 사람을 모음.</p>
+        </article>
+        <article onclick="route('archive')" class="coreCard">
+          <p class="label">05</p><h3>농장·랏 아카이브</h3><p>같은 농장, 같은 랏의 로스터리별 차이를 보여줌.</p>
+        </article>
+        <article onclick="route('partner')" class="coreCard premium">
+          <p class="label">06</p><h3>로스터리 입점 명분</h3><p>페이지 제작, QR 패키지, 커핑 홍보, 브랜드 아카이브를 묶음 제공.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="scan" class="screen">
+      <div class="scanScene">
+        <div class="scanGlass">
+          <p class="label">QR Scan Simulation</p>
+          <h1>원두 봉투의 QR을 스캔했습니다.</h1>
+          <p>이 화면은 실제 QR 진입 흐름을 보여주는 프로토타입입니다.</p>
+          <div class="qrMock"><span></span></div>
+          <button onclick="route('bean')">Vivid Gesha 페이지 열기</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="bean" class="screen">
+      <div class="pageHero compact">
+        <p class="label">QR Bean Page</p>
+        <h1>Vivid Gesha Washed</h1>
+        <p>Panama · Finca Vivid · Lot 24A · BLKRITUAL</p>
+      </div>
+
+      <div class="productLayout">
+        <div class="pack">
+          <div class="packLabel">
+            <span>BLKRITUAL</span>
+            <strong>Vivid Gesha</strong>
+            <small>Washed · Light Roast</small>
+          </div>
+        </div>
+
+        <div class="productMeta">
+          <div class="flavorTokens">
+            <span>Jasmine</span><span>Peach</span><span>Bergamot</span><span>Honey</span><span>Black Tea</span>
+          </div>
+
+          <div class="specs">
+            <div><small>Origin</small><b>Panama</b></div>
+            <div><small>Farm</small><b>Finca Vivid</b></div>
+            <div><small>Variety</small><b>Gesha</b></div>
+            <div><small>Process</small><b>Washed</b></div>
+            <div><small>Altitude</small><b>1,850m</b></div>
+            <div><small>Roast</small><b>Light</b></div>
+          </div>
+
+          <div class="glassCard">
+            <h3>로스팅 의도</h3>
+            <p>꽃향과 복숭아 계열의 선명도를 중심에 두고, 식었을 때 홍차 같은 여운이 남도록 설계했습니다. 단맛은 과하게 끌어올리기보다 투명하게 남기는 방향입니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tempPanel">
+        <h3>온도별 향미 변화</h3>
+        <div class="tempRail">
+          <div><b>HOT</b><span>Jasmine · Bergamot</span></div>
+          <div><b>WARM</b><span>Peach · Honey</span></div>
+          <div><b>COLD</b><span>Black Tea · Clean Finish</span></div>
+        </div>
+      </div>
+
+      <div class="floatingActions">
+        <button onclick="route('brew')">레시피 시작</button>
+        <button class="secondary" onclick="route('archive')">같은 농장 비교</button>
+      </div>
+    </section>
+
+    <section id="brew" class="screen">
+      <div class="pageHero compact">
+        <p class="label">Brew Studio</p>
+        <h1>단계형 브루잉</h1>
+        <p>20g · 300g · 92℃ · 2:40</p>
+      </div>
+
+      <div class="brewGrid">
+        <div class="timerModule">
+          <svg viewBox="0 0 240 240">
+            <circle class="baseRing" cx="120" cy="120" r="104"></circle>
+            <circle id="progress" class="activeRing" cx="120" cy="120" r="104"></circle>
+          </svg>
+          <div class="timerText">
+            <span id="phase">Ready</span>
+            <strong id="clock">02:40</strong>
+          </div>
+        </div>
+
+        <div id="phaseList" class="phaseList"></div>
+      </div>
+
+      <div class="controlBar">
+        <button onclick="startTimer()">시작</button>
+        <button class="secondary" onclick="pauseTimer()">일시정지</button>
+        <button class="secondary" onclick="resetTimer()">초기화</button>
+      </div>
+
+      <div class="diagnosis">
+        <h3>10초 처방</h3>
+        <div class="diagnosisGrid">
+          <button onclick="fixTaste('sour')">시고 얇아요</button>
+          <button onclick="fixTaste('bitter')">쓰고 텁텁해요</button>
+          <button onclick="fixTaste('weak')">향이 약해요</button>
+        </div>
+        <p id="fixResult">문제를 선택하면 바로 교정 방향을 보여줍니다.</p>
+      </div>
+    </section>
+
+    <section id="sensory" class="screen">
+      <div class="pageHero compact">
+        <p class="label">Sensory Lab</p>
+        <h1>기록은 쉬워야 다시 한다.</h1>
+        <p>초보자용과 전문가용을 분리했습니다.</p>
+      </div>
+
+      <div class="segmented">
+        <button id="beginnerTab" class="on" onclick="setMode('beginner')">초보자용</button>
+        <button id="expertTab" onclick="setMode('expert')">전문가용</button>
+      </div>
+
+      <div id="beginnerForm" class="formCard">
+        <h3>쉽게 기록하기</h3>
+        <div class="choiceGrid">
+          <label><input type="checkbox" value="달다">달다</label>
+          <label><input type="checkbox" value="과일 같다">과일 같다</label>
+          <label><input type="checkbox" value="꽃향">꽃향</label>
+          <label><input type="checkbox" value="깔끔하다">깔끔하다</label>
+          <label><input type="checkbox" value="식으니 좋다">식으니 좋다</label>
+          <label><input type="checkbox" value="조금 시다">조금 시다</label>
+        </div>
+        <textarea placeholder="느낀 점을 한 줄만 적어도 됩니다."></textarea>
+        <button onclick="saveNote('beginnerForm')">기록 저장</button>
+      </div>
+
+      <div id="expertForm" class="formCard hidden">
+        <h3>전문가 기록</h3>
+        <div class="rangeGrid">
+          <label>Acidity <input type="range" min="1" max="5" value="4"></label>
+          <label>Sweetness <input type="range" min="1" max="5" value="4"></label>
+          <label>Body <input type="range" min="1" max="5" value="2"></label>
+          <label>Clarity <input type="range" min="1" max="5" value="5"></label>
+          <label>Aftertaste <input type="range" min="1" max="5" value="4"></label>
+        </div>
+        <textarea placeholder="향미, 구조감, 밸런스, 후미를 기록하세요."></textarea>
+        <button onclick="saveNote('expertForm')">기록 저장</button>
+      </div>
+
+      <div class="resultBox">
+        <h3>내 기록</h3>
+        <p id="noteResult">아직 저장된 기록이 없습니다.</p>
+      </div>
+    </section>
+
+    <section id="roastery" class="screen">
+      <div class="roasteryCover">
+        <p class="label">Roastery Page</p>
+        <h1>BLKRITUAL</h1>
+        <p>단맛과 클린컵 중심의 로스팅. 조용하지만 선명한 커피 경험.</p>
+      </div>
+
+      <div class="cardGrid three">
+        <article class="coreCard"><p class="label">Philosophy</p><h3>로스팅 철학</h3><p>향미의 과장보다 추출 안정성과 클린컵을 우선합니다.</p></article>
+        <article class="coreCard"><p class="label">Lineup</p><h3>시즌 원두</h3><p>Vivid Gesha · Ethiopia Floral · Brazil Sweet Natural</p></article>
+        <article class="coreCard"><p class="label">B2B</p><h3>납품 문의</h3><p>납품용 원두는 별도 페이지로 레시피와 운영 가이드를 제공합니다.</p></article>
+      </div>
+    </section>
+
+    <section id="culture" class="screen">
+      <div class="pageHero compact">
+        <p class="label">Culture Feed</p>
+        <h1>커핑 소식</h1>
+        <p>커피를 마시는 사람보다 경험하는 사람을 모읍니다.</p>
+      </div>
+
+      <div class="eventStack">
+        <article><span>익산 · 목요일 19:00</span><h3>Experimental Process Cupping</h3><p>코페르먼트와 무산소 프로세스 비교 커핑.</p><button class="secondary" onclick="toast('관심 커핑으로 저장했습니다.')">관심 등록</button></article>
+        <article><span>서울 · 토요일 17:00</span><h3>Same Farm Different Roastery</h3><p>같은 농장, 같은 랏의 로스터리별 해석 비교.</p><button class="secondary" onclick="toast('관심 커핑으로 저장했습니다.')">관심 등록</button></article>
+        <article><span>부산 · 일요일 14:00</span><h3>Beginner Brewing Session</h3><p>초보자용 브루잉과 센서리 입문 세션.</p><button class="secondary" onclick="toast('관심 커핑으로 저장했습니다.')">관심 등록</button></article>
+      </div>
+    </section>
+
+    <section id="archive" class="screen">
+      <div class="pageHero compact">
+        <p class="label">Farm Archive</p>
+        <h1>같은 농장, 다른 해석.</h1>
+        <p>로스터리별 맛 차이를 문화적 콘텐츠로 바꿉니다.</p>
+      </div>
+
+      <div class="comparePanel">
+        <h3>Finca Vivid · Gesha Lot 24A</h3>
+        <div class="compareRow"><b>BLKRITUAL</b><span>Floral · Clean · Light Body</span></div>
+        <div class="compareRow"><b>North Roasters</b><span>Honey · Round · Medium Body</span></div>
+        <div class="compareRow"><b>Wave Lab</b><span>Citrus · Tea-like · Bright</span></div>
+      </div>
+
+      <div class="comparePanel">
+        <h3>El Paraiso · Castillo Lot 11</h3>
+        <div class="compareRow"><b>Urban Cup</b><span>Tropical · Fermented · Heavy</span></div>
+        <div class="compareRow"><b>BLKRITUAL</b><span>Berry · Silky · Sweet</span></div>
+      </div>
+    </section>
+
+    <section id="taste" class="screen">
+      <div class="pageHero compact">
+        <p class="label">Taste Match</p>
+        <h1>취향 추천</h1>
+        <p>거창한 AI보다 정확한 질문부터 시작합니다.</p>
+      </div>
+
+      <div class="quizBox">
+        <h3>어떤 커피가 좋나요?</h3>
+        <select id="tasteSelect">
+          <option value="">선택하세요</option>
+          <option value="bright">밝고 과일향 있는 커피</option>
+          <option value="sweet">단맛과 고소함이 좋은 커피</option>
+          <option value="clean">차처럼 깔끔한 커피</option>
+          <option value="unique">개성 강한 발효향 커피</option>
+        </select>
+        <button onclick="recommend()">추천 보기</button>
+        <p id="recommendResult"></p>
+      </div>
+    </section>
+
+    <section id="partner" class="screen">
+      <div class="pageHero compact">
+        <p class="label">For Roasters</p>
+        <h1>입점해야 할 이유</h1>
+        <p>단순 QR 제작이 아니라 원두 경험 운영 도구로 제안합니다.</p>
+      </div>
+
+      <div class="businessGrid">
+        <article><h3>AI 페이지 작성 보조</h3><p>원두 정보만 넣으면 로스팅 의도, 농장 설명, 향미 변화 문구를 같은 톤으로 정리.</p></article>
+        <article><h3>QR 패키지 판매</h3><p>스티커, 원두 카드, 커핑 카드까지 묶어 구독료 외 수익 구조 확보.</p></article>
+        <article><h3>커핑 홍보 채널</h3><p>커피 관심도가 높은 사람에게 이벤트와 신상 원두를 노출.</p></article>
+        <article><h3>농장/랏 아카이브</h3><p>로스터리의 해석 차이를 콘텐츠화해 브랜드 전문성 강화.</p></article>
+        <article><h3>브랜드 페이지</h3><p>로스터리 철학, 시즌 라인업, 납품용 원두 정보를 하나로 관리.</p></article>
+        <article><h3>고객 경험 유지</h3><p>원두 구매 후에도 레시피, 기록, 커핑 소식으로 재접점을 만듦.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <nav class="dock">
+    <button onclick="route('home')">홈</button>
+    <button onclick="route('bean')">원두</button>
+    <button onclick="route('brew')">추출</button>
+    <button onclick="route('culture')">커핑</button>
+    <button onclick="route('partner')">입점</button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
